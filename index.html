@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search-centered startpage and kinetic A24 stash deck for Brave browser.">
+  <title>Brave Search Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <!-- Atmospheric Fullscreen Wallpaper & Blur Backdrop -->
+  <div id="wallpaper-backdrop" class="wallpaper-backdrop" aria-hidden="true"></div>
+
+  <!-- QUICK LAUNCHER: Floating App Icons Laid Out on the Side -->
+  <aside id="quick-launcher-sidebar" class="launcher-sidebar" aria-label="Quick launch sites">
+    <!-- Scroll wheel cycle container -->
+    <div id="sites-wheel-container" class="sites-wheel-container" tabindex="0" role="region" aria-label="Quick launch sites carousel">
+      <div id="sites-track" class="sites-vertical-track" role="list">
+        <!-- Dynamically rendered via app.js -->
+      </div>
+      <button type="button" id="add-site-btn" class="site-add-tile" aria-label="Add new site" title="Add site">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span class="site-tooltip">Add Site</span>
+      </button>
+    </div>
+  </aside>
+  <div id="launcher-overlay" class="launcher-overlay" aria-hidden="true"></div>
+
+  <!-- MAIN DECK CANVAS -->
+  <div class="deck-canvas">
+    <!-- Top Bar -->
+    <header class="deck-topbar">
+      <div class="brand-group">
+        <!-- Mobile/Tablet Toggle for Left Launcher -->
+        <button type="button" id="launcher-toggle-btn" class="nav-action launcher-mobile-toggle" aria-label="Toggle Quick Launch sites">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          <span>Sites</span>
+          <span id="nav-sites-count" class="index-badge">5</span>
+        </button>
+
+        <span class="brand-mark">Brave</span>
+        <span class="station-status">Shields Secured</span>
+      </div>
+
+      <div class="clock-group">
+        <time id="live-clock" class="digital-clock" datetime="2026-11-15T23:30:00">23:30:00</time>
+        <span id="live-date" class="digital-date">Sunday, November 15</span>
+      </div>
+
+      <div class="top-nav-group">
+        <button type="button" id="add-memo-btn" class="nav-action" aria-label="Add note to stash" aria-haspopup="dialog">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>+ Note</span>
+        </button>
+
+        <button type="button" id="wallpaper-toggle" class="nav-action" aria-label="Change wallpaper" aria-haspopup="dialog">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span>Wallpaper</span>
+        </button>
+
+        <button type="button" id="help-toggle" class="nav-action" aria-label="Keyboard shortcuts" aria-haspopup="dialog">
+          <kbd>?</kbd>
+          <span>Shortcuts</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Heart of the Page: Search Hero + Memory Stash 3D Reel -->
+    <main class="deck-main">
+      <section class="search-hero" aria-labelledby="hero-title">
+        <h1 id="hero-title" class="hero-query-title">What would you like to find?</h1>
+
+        <form id="search-form" class="center-search-deck" role="search" action="https://search.brave.com/search" method="get">
+          <div class="search-engines-strip" role="radiogroup" aria-label="Search engines">
+            <button type="button" class="engine-selector active" data-engine="brave" data-url="https://search.brave.com/search" data-param="q" data-name="Brave" role="radio" aria-checked="true">Brave</button>
+            <button type="button" class="engine-selector" data-engine="google" data-url="https://www.google.com/search" data-param="q" data-name="Google" role="radio" aria-checked="false">Google</button>
+            <button type="button" class="engine-selector" data-engine="github" data-url="https://github.com/search" data-param="q" data-name="GitHub" role="radio" aria-checked="false">GitHub</button>
+            <button type="button" class="engine-selector" data-engine="duckduckgo" data-url="https://duckduckgo.com/" data-param="q" data-name="DuckDuckGo" role="radio" aria-checked="false">DuckDuckGo</button>
+            <button type="button" class="engine-selector" data-engine="youtube" data-url="https://www.youtube.com/results" data-param="search_query" data-name="YouTube" role="radio" aria-checked="false">YouTube</button>
+          </div>
+
+          <div class="omnibar-chassis">
+            <span class="search-lead-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <label for="search-input" class="sr-only">Search the web</label>
+            <input type="text" id="search-input" name="q" class="omnibar-input" placeholder="Type query or bang (!gh, !yt, !g)..." autocomplete="off" spellcheck="false">
+            <div class="omnibar-controls">
+              <kbd class="hotkey-pill">/</kbd>
+              <button type="submit" class="search-fire-btn" id="search-submit-btn">Search</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- THE A24 KINETIC STASH REEL (Main Page Center Stage) -->
+      <section class="kinetic-stash-section" aria-labelledby="reel-heading">
+        <h2 id="reel-heading" class="sr-only">Memory Stash</h2>
+        <input type="file" id="file-picker" accept="image/*" class="sr-only" aria-label="Upload image to stash">
+
+        <!-- The Kinetic 3D Disc Stage -->
+        <div id="reel-stage" class="kinetic-reel-stage" data-ui tabindex="0" role="region" aria-label="Interactive 3D discs carousel">
+          <!-- Active Metadata HUD (Top-Left of stage like A24) -->
+          <div class="stage-hud-meta" id="stage-hud-meta">
+            <div class="hud-editorial-title" id="hud-title">Active Color Palette</div>
+            <div class="hud-meta-table">
+              <div class="hud-meta-row">
+                <span class="hud-meta-key">TYPE</span>
+                <span class="hud-meta-val" id="hud-type">Image Clipping</span>
+              </div>
+              <div class="hud-meta-row">
+                <span class="hud-meta-key">YEAR</span>
+                <span class="hud-meta-val" id="hud-year">2026</span>
+              </div>
+              <div class="hud-meta-row">
+                <span class="hud-meta-key">STASHED</span>
+                <span class="hud-meta-val" id="hud-time">Today, 23:25</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Authentic A24 Kinetic Ribbon Scribble -->
+          <div class="sketch-wrapper" id="sketch-wrapper" aria-hidden="true">
+            <canvas class="scribble-canvas" id="scribble-canvas" width="560" height="560" aria-hidden="true"></canvas>
+          </div>
+
+          <!-- 3D Discs Carousel Container -->
+          <div id="discs-track" class="discs-track">
+            <!-- Discs rendered dynamically via app.js -->
+          </div>
+
+          <!-- Bottom Critic Quote / Excerpt HUD -->
+          <div class="stage-hud-quote" id="stage-hud-quote">
+            <div class="stars-row" aria-label="5 stars">
+              <svg width="12" height="12" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" fill="currentColor"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" fill="currentColor"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" fill="currentColor"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" fill="currentColor"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" fill="currentColor"/></svg>
+            </div>
+            <div class="quote-source">Tactical Palette Spec</div>
+            <div class="quote-text" id="hud-quote-text">"Graphite, Blue Slate, Muted Teal, Light Green, and Lemon Lime."</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Delete Site Confirmation Modal -->
+  <dialog id="delete-confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-dialog-title">
+    <div class="confirm-dialog-box">
+      <div class="confirm-header">
+        <h3 id="confirm-dialog-title" class="confirm-title">Remove Site</h3>
+      </div>
+      <p id="confirm-dialog-msg" class="confirm-message">
+        Are you sure you want to remove <strong id="confirm-target-name">Site</strong> from your quick launch?
+      </p>
+      <div class="confirm-dialog-actions">
+        <button type="button" id="cancel-delete-btn" class="btn-slate">Cancel</button>
+        <button type="button" id="confirm-delete-action" class="btn-danger">Remove</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Add Site Modal -->
+  <dialog id="add-site-dialog" class="shortcuts-sheet" aria-labelledby="add-site-title">
+    <div class="sheet-box">
+      <div class="sheet-header">
+        <h2 id="add-site-title" class="sheet-title">Add Quick Site</h2>
+        <button type="button" id="close-add-site-btn" class="btn-slate" aria-label="Close modal">Close</button>
+      </div>
+      <form id="add-site-form" class="note-form">
+        <label for="site-name-input" class="form-label">Site Name</label>
+        <input type="text" id="site-name-input" class="form-field" placeholder="E.g. GitHub, Reddit, Docs..." required>
+
+        <label for="site-url-input" class="form-label">URL</label>
+        <input type="text" id="site-url-input" class="form-field" placeholder="E.g. https://github.com" required>
+
+        <div class="form-actions">
+          <button type="submit" class="search-fire-btn">Add Site</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- A24 EDITORIAL DETAIL VIEW (Inspection Modal) -->
+  <aside id="a24-detail-sheet" class="a24-editorial-view" aria-hidden="true" role="dialog" aria-labelledby="detail-hero-title">
+    <!-- Registration Marks (+) -->
+    <span class="reg-mark top-left" aria-hidden="true">+</span>
+    <span class="reg-mark top-right" aria-hidden="true">+</span>
+    <span class="reg-mark mid-left" aria-hidden="true">+</span>
+    <span class="reg-mark mid-right" aria-hidden="true">+</span>
+    <span class="reg-mark bottom-left" aria-hidden="true">+</span>
+    <span class="reg-mark bottom-right" aria-hidden="true">+</span>
+
+    <div class="detail-header-nav">
+      <span class="detail-brand">A24 · MEMORY STASH</span>
+      <button type="button" id="close-detail-btn" class="detail-close-btn" aria-label="Close detail view">CLOSE (ESC)</button>
+    </div>
+
+    <div class="detail-content-deck">
+      <h2 id="detail-hero-title" class="detail-title">MARTY SUPREME</h2>
+
+      <div class="detail-creator-line" id="detail-creator-line">
+        DIRECTED BY <strong id="detail-directed">Josh Safdie</strong> &nbsp;·&nbsp;
+        SOURCE <strong id="detail-source">Local Clipboard</strong>
+      </div>
+
+      <div class="detail-meta-table">
+        <div class="detail-table-row">
+          <span class="table-key">YEAR</span>
+          <span class="table-val" id="detail-year">2026</span>
+        </div>
+        <div class="detail-table-row">
+          <span class="table-key">TYPE / GENRE</span>
+          <span class="table-val" id="detail-type">Image Clipping</span>
+        </div>
+        <div class="detail-table-row">
+          <span class="table-key">COLOR ACCENT</span>
+          <span class="table-val" id="detail-color">Lemon Lime (#CBEF43)</span>
+        </div>
+        <div class="detail-table-row">
+          <span class="table-key">DETAILS / URL</span>
+          <span class="table-val" id="detail-url-text">assets/palette-reference.png</span>
+        </div>
+      </div>
+
+      <!-- Framed Action Triggers (A24 Style) -->
+      <div class="detail-actions-framed">
+        <a id="detail-primary-action" href="#" target="_blank" rel="noopener" class="framed-action-btn primary">
+          <span>OPEN RESOURCE ↗</span>
+        </a>
+        <button type="button" id="detail-discard-action" class="framed-action-btn secondary">
+          <span>DISCARD FROM STASH</span>
+        </button>
+      </div>
+
+      <!-- Sculpted Wave Horizon at the bottom where disc peeks through -->
+      <div class="sculpted-wave-horizon" aria-hidden="true">
+        <svg class="wave-cutout-svg" viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <path d="M 0,0 C 360,160 1080,160 1440,0 L 1440,220 L 0,220 Z" fill="#221e21" />
+        </svg>
+        <div class="peek-disc-wrapper" id="peek-disc-anchor">
+          <!-- Active Disc Preview positioned right beneath the wave -->
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Dialog for Shortcuts -->
+  <dialog id="shortcuts-dialog" class="shortcuts-sheet" aria-labelledby="modal-title">
+    <div class="sheet-box">
+      <div class="sheet-header">
+        <h2 id="modal-title" class="sheet-title">Shortcuts & Navigation</h2>
+        <button type="button" id="close-dialog-btn" class="btn-slate" aria-label="Close shortcuts dialog">Close</button>
+      </div>
+      <div class="sheet-grid">
+        <div class="sheet-row">
+          <span>Focus Search Omnibar</span>
+          <kbd class="dock-key">/</kbd>
+        </div>
+        <div class="sheet-row">
+          <span>Jump to Quick Launch Site</span>
+          <kbd class="dock-key">1 - 9</kbd>
+        </div>
+        <div class="sheet-row">
+          <span>Cycle Quick Launch Sites</span>
+          <kbd class="dock-key">Scroll Wheel / ↑ / ↓</kbd>
+        </div>
+        <div class="sheet-row">
+          <span>Open Stashed Disc</span>
+          <kbd class="dock-key">Click / Enter</kbd>
+        </div>
+        <div class="sheet-row">
+          <span>Remove Stashed Disc</span>
+          <kbd class="dock-key">Del / Backspace</kbd>
+        </div>
+        <div class="sheet-row">
+          <span>Spin Physical Disc Reel</span>
+          <kbd class="dock-key">Scroll / Drag / ← / →</kbd>
+        </div>
+        <div class="sheet-row">
+          <span>Paste Image / Link into Stash</span>
+          <kbd class="dock-key">Ctrl + V</kbd>
+        </div>
+        <div class="sheet-row">
+          <span>Clear Focus / Close Dialogs</span>
+          <kbd class="dock-key">Esc</kbd>
+        </div>
+        <div class="sheet-row">
+          <span>Search Bang: Google</span>
+          <kbd class="dock-key">!g &lt;query&gt;</kbd>
+        </div>
+        <div class="sheet-row">
+          <span>Search Bang: GitHub</span>
+          <kbd class="dock-key">!gh &lt;query&gt;</kbd>
+        </div>
+        <div class="sheet-row">
+          <span>Search Bang: YouTube</span>
+          <kbd class="dock-key">!yt &lt;query&gt;</kbd>
+        </div>
+      </div>
+      <div class="sheet-footer-note">
+        Brave Start Deck · Offline First · IndexedDB Memory
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Add Memo Modal -->
+  <dialog id="note-modal" class="shortcuts-sheet" aria-labelledby="note-modal-title">
+    <div class="sheet-box">
+      <div class="sheet-header">
+        <h2 id="note-modal-title" class="sheet-title">Add Note or Link to Stash</h2>
+        <button type="button" id="close-note-modal" class="btn-slate" aria-label="Close modal">Close</button>
+      </div>
+      <form id="note-form" class="note-form">
+        <label for="note-title-input" class="form-label">Title</label>
+        <input type="text" id="note-title-input" class="form-field" placeholder="E.g. Design Inspiration, API Docs, Note..." required>
+
+        <label for="note-content-input" class="form-label">Content / URL / Message</label>
+        <textarea id="note-content-input" class="form-field textarea-field" placeholder="Paste URL or write quick logbook memo..." rows="4" required></textarea>
+
+        <label for="note-color-select" class="form-label">Disc Color Accent</label>
+        <select id="note-color-select" class="form-field">
+          <option value="#cbef43">Lemon Lime (#CBEF43)</option>
+          <option value="#8de969">Light Green (#8DE969)</option>
+          <option value="#72a98f">Muted Teal (#72A98F)</option>
+          <option value="#3d5a6c">Blue Slate (#3D5A6C)</option>
+          <option value="#433a3f">Graphite (#433A3F)</option>
+        </select>
+
+        <div class="form-actions">
+          <button type="submit" class="search-fire-btn">Cast into Stash Disc</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Atmospheric Wallpaper Customization Dialog -->
+  <dialog id="wallpaper-dialog" class="shortcuts-sheet" aria-labelledby="wallpaper-dialog-title">
+    <div class="sheet-box wallpaper-sheet-box">
+      <div class="sheet-header">
+        <div>
+          <h2 id="wallpaper-dialog-title" class="sheet-title">Atmospheric Wallpaper</h2>
+          <p class="sheet-desc">Custom image background · Choose textured preset or upload your own</p>
+        </div>
+        <button type="button" id="close-wallpaper-btn" class="btn-slate" aria-label="Close wallpaper settings">Close</button>
+      </div>
+
+      <div class="wallpaper-presets-grid" role="radiogroup" aria-label="Background image presets">
+        <button type="button" class="wallpaper-preset-card active" data-bg="assets/dark-basalt.jpg" data-preset="basalt" role="radio" aria-checked="true">
+          <div class="preset-preview" style="background-image: url('assets/dark-basalt.jpg');"></div>
+          <div class="preset-meta">
+            <span class="preset-name">Dark Basalt (Default)</span>
+            <span class="preset-sub">Volcanic igneous mineral</span>
+          </div>
+        </button>
+
+        <button type="button" class="wallpaper-preset-card" data-bg="assets/iceland-sand.jpg" data-preset="iceland" role="radio" aria-checked="false">
+          <div class="preset-preview" style="background-image: url('assets/iceland-sand.jpg');"></div>
+          <div class="preset-meta">
+            <span class="preset-name">Iceland Black Sand</span>
+            <span class="preset-sub">Moody coastal dunes</span>
+          </div>
+        </button>
+
+        <button type="button" class="wallpaper-preset-card" data-bg="assets/white-desert.jpg" data-preset="glacier" role="radio" aria-checked="false">
+          <div class="preset-preview" style="background-image: url('assets/white-desert.jpg');"></div>
+          <div class="preset-meta">
+            <span class="preset-name">White Desert Glacier</span>
+            <span class="preset-sub">Polar ice blue horizon</span>
+          </div>
+        </button>
+
+        <button type="button" class="wallpaper-preset-card" id="custom-wallpaper-card" data-preset="custom" role="radio" aria-checked="false">
+          <div class="preset-preview custom-preset-box" id="custom-preset-preview">
+            <span class="custom-upload-icon">+</span>
+          </div>
+          <div class="preset-meta">
+            <span class="preset-name">Custom Image</span>
+            <span class="preset-sub" id="custom-upload-status">Upload from device</span>
+          </div>
+        </button>
+      </div>
+
+      <input type="file" id="wallpaper-file-input" accept="image/*" class="sr-only" aria-label="Upload custom background image">
+
+      <div class="wallpaper-control-row">
+        <div class="slider-meta-group">
+          <label for="wallpaper-dimmer-slider" class="form-label">Dark Overlay Tint (Readability Shield)</label>
+          <span id="dimmer-percentage" class="dimmer-value-tag">72%</span>
+        </div>
+        <input type="range" id="wallpaper-dimmer-slider" min="0" max="100" value="72" class="range-slider">
+      </div>
+
+      <div class="wallpaper-control-row">
+        <div class="slider-meta-group">
+          <label for="wallpaper-blur-slider" class="form-label">Background Blur (Atmospheric Focus)</label>
+          <span id="blur-percentage" class="dimmer-value-tag">0%</span>
+        </div>
+        <input type="range" id="wallpaper-blur-slider" min="0" max="100" value="0" class="range-slider">
+      </div>
+
+      <div class="sheet-action-row">
+        <button type="button" id="reset-wallpaper-btn" class="btn-slate-subtle">Reset to Default Image</button>
+        <button type="button" id="confirm-wallpaper-btn" class="search-fire-btn">Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
